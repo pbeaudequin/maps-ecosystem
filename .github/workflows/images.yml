@@ -8,6 +8,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { name: maps, context: '.', dockerfile: 'maps/Dockerfile' }
@@ -25,6 +26,6 @@ jobs:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          image="ghcr.io/${GITHUB_REPOSITORY,,}/${{ matrix.name }}:$GITHUB_SHA"
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-${{ matrix.name }}:$GITHUB_SHA"
           docker build --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$GITHUB_SHA" -f '${{ matrix.dockerfile }}' -t "$image" '${{ matrix.context }}'
           docker push "$image"
