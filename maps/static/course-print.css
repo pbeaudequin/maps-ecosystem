@@ -1,0 +1,88 @@
+@page{size:A4 portrait;margin:10mm}
+*{box-sizing:border-box}
+html,body{margin:0;color:#20352b;font-family:Arial,Helvetica,sans-serif;font-size:10pt}
+body{background:#eef1ee}
+#loading{position:fixed;z-index:2000;inset:0;display:grid;place-items:center;background:#fff;font-size:14pt}
+#loading[hidden]{display:none}
+#pdf-editor{position:fixed;z-index:2000;top:4mm;right:4mm;width:min(340px,calc(100vw - 8mm));padding:4mm;display:grid;gap:3mm;background:#fff;border:1px solid #dce5de;border-radius:3mm;box-shadow:0 3px 18px #20352b30}
+#pdf-editor[hidden]{display:none}
+#pdf-editor label{display:grid;gap:1mm;color:#20352b;font-size:9pt;font-weight:600}
+#pdf-editor input,#pdf-editor textarea{width:100%;padding:2mm;border:1px solid #aabbb0;border-radius:2mm;font:10pt Arial,Helvetica,sans-serif;font-weight:400}
+#pdf-editor textarea{resize:vertical}
+#download-pdf{padding:3mm 5mm;border:0;border-radius:2mm;background:#245747;color:#fff;font:600 10pt Arial,Helvetica,sans-serif;cursor:pointer}
+#download-pdf:disabled{opacity:.65;cursor:wait}
+.sheet{width:190mm;min-height:270mm;margin:8mm auto;padding:0;position:relative;background:white}
+.sheet h1,.sheet h2,.sheet h3,.sheet p{margin:0}
+.cover header{height:34mm;display:flex;align-items:center;justify-content:space-between;gap:8mm}
+.cover h1{max-width:100%;font-size:25pt;font-weight:600;line-height:1.1;overflow-wrap:anywhere}
+.metrics{display:flex;align-items:flex-start;gap:9mm}
+.metric{display:flex;flex-direction:column;gap:1.5mm;white-space:nowrap}
+.metric strong{font-size:13pt;font-variant-numeric:tabular-nums;font-weight:600}
+.metric small{color:#6a7b72;font-size:7pt;letter-spacing:.04em}
+#print-map{height:225mm;width:100%;position:relative;overflow:hidden;background:#e6e9e5;border:1px solid #e3e9e4;border-radius:4mm;isolation:isolate}
+#print-map .leaflet-container{width:100%;height:100%;background:#e6e9e5}
+.map-legend{position:absolute;z-index:800;right:5mm;bottom:5mm;padding:3mm 4mm;background:#fffF;border-radius:3mm;color:#245747;font-size:8pt;font-weight:700;letter-spacing:.04em}
+.tile-warning{position:absolute;z-index:810;left:4mm;bottom:4mm;padding:2mm;background:#fff;color:#8b382e;font-size:8pt}
+.print-map-image{position:absolute;z-index:700;inset:0;width:100%;height:100%}
+.cover footer{padding-top:3mm;color:#718078;font-size:7pt}
+.details{break-after:auto;page-break-after:auto}
+.details>h2{font-size:18pt;font-weight:600;margin:1mm 0 5mm}
+.course-notes{border:1px solid #dce5de;border-radius:4mm;padding:4mm;margin-bottom:5mm;break-inside:avoid;page-break-inside:avoid}
+.course-notes[hidden]{display:none}
+.course-notes h2{font-size:11pt;margin-bottom:2mm}
+.course-notes p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}
+.profile-card{border:1px solid #dce5de;border-radius:4mm;padding:5mm;margin-bottom:5mm;break-inside:avoid;page-break-inside:avoid}
+#profile-metrics{margin-bottom:2mm;gap:8mm}
+#profile-chart{display:block;width:100%;height:51mm;overflow:visible}
+#profile-chart text{fill:#60736a;font-size:11px;font-family:Arial,Helvetica,sans-serif}
+#profile-chart .gridline{stroke:#dce5de;stroke-width:1}
+#profile-chart .waypoint-guide{stroke:var(--trace-color);stroke-opacity:.55;stroke-width:1;stroke-dasharray:3 4}
+#profile-chart .waypoint-label{fill:var(--trace-color);font-size:11px;font-weight:600}
+#profile-chart .profile-line{fill:none;stroke:var(--trace-color);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.profile-chart-legend{display:flex;flex-wrap:wrap;gap:2mm 5mm;padding-top:2mm;color:#52645a;font-size:7pt}
+.chart-legend-item{display:inline-flex;align-items:center;gap:1.5mm;white-space:nowrap}
+.chart-legend-item i{display:inline-block;width:4mm;height:2.5mm;border-radius:1mm}
+.chart-legend-note{width:100%;color:#65766d;font-size:7pt}
+.partial-note{color:#65766d;font-size:8pt}
+.empty-profile{padding:8mm 0;color:#65766d}
+.bra-card{border:1px solid #dce5de;border-radius:4mm;padding:5mm;margin-bottom:5mm}
+.bra-card[hidden]{display:none}
+.bra-card>h2{font-size:14pt;margin-bottom:4mm}
+.history-card{margin:3mm 0 4mm;padding:3mm;border-radius:2mm;background:#f5f7f5;break-inside:avoid;page-break-inside:avoid}
+.history-card h3{font-size:10pt;margin-bottom:1mm}
+.history-note{display:block;color:#65766d;font-size:7pt;margin-bottom:2mm}
+.history-grid{display:grid;grid-template-columns:27mm repeat(var(--days),minmax(0,1fr));gap:1mm 0;align-items:center;text-align:center;font-size:6.5pt}
+.history-label{text-align:left;color:#52645a;font-size:6.5pt;font-weight:600}
+.history-value{min-height:5mm;padding:1mm 0;font-variant-numeric:tabular-nums}
+.history-value[data-period="forecast"]{border-top:1px dashed #7b9183}
+.history-value[data-risk="1"]{background:#77ad6e;color:#fff}.history-value[data-risk="2"]{background:#7d9f56;color:#fff}.history-value[data-risk="3"]{background:#ca973c;color:#fff}.history-value[data-risk="4"]{background:#b95d42;color:#fff}.history-value[data-risk="5"]{background:#81434b;color:#fff}
+.bra-bulletin{padding:4mm 0;border-top:1px solid #e7ece8;break-inside:avoid;page-break-inside:avoid}
+.bra-bulletin h3{font-size:12pt;margin-bottom:2mm}
+.bra-bulletin p{line-height:1.42;margin:2mm 0;white-space:pre-line;overflow-wrap:anywhere}
+.bra-validity{color:#65766d;font-size:8pt}
+.bra-levels{font-weight:600;font-size:9pt}
+.bra-summary{font-weight:600}
+.bra-text{font-size:9pt}
+.bra-link{display:inline-block;margin-top:2mm;color:#286b50;font-size:8pt}
+.bra-unavailable{padding:3mm 0;line-height:1.5}
+.share-card{display:flex;align-items:center;gap:5mm;border:1px solid #dce5de;border-radius:4mm;padding:4mm;margin:4mm 0;break-inside:avoid;page-break-inside:avoid}
+.share-card[hidden]{display:none}
+.share-card img{width:40mm;height:40mm;image-rendering:pixelated}
+.share-card>div{display:flex;flex-direction:column;gap:2mm;overflow-wrap:anywhere}
+.share-card strong{font-size:11pt}
+.share-card a{color:#286b50;font-size:8pt}
+.share-card small{color:#65766d;font-size:7pt}
+.credits{padding-top:2mm;border-top:1px solid #e3e9e4;color:#718078;font-size:7pt}
+@media screen{.sheet{padding:0 0 2mm}.details{padding-bottom:10mm}}
+.exporting .sheet{margin:0;padding:0}
+@media screen and (max-width:1100px){#pdf-editor{position:relative;top:auto;right:auto;margin:4mm auto;width:min(190mm,calc(100vw - 8mm))}}
+@media print{
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #pdf-editor{display:none}
+  #loading[hidden]{display:none}
+  .sheet{margin:0;width:auto;min-height:0}
+  .cover{height:277mm;overflow:hidden}
+  .cover header{height:38mm}
+  #print-map{height:232mm}
+  .details{min-height:277mm}
+}

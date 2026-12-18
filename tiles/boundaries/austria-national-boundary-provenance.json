@@ -1,0 +1,9 @@
+{
+  "name": "Austria national boundary",
+  "source": "GeoSphere Austria, Administrative Grenzen von Österreich, Stand 2025, layer Bundesland (0), sourced from Statistics Austria Open.data; snapshot dated February 2025",
+  "source_url": "https://gis.geosphere.at/maps/rest/services/grenzen/admin_grenzen_oesterreich/MapServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
+  "source_license": "CC BY 4.0",
+  "attribution": "© Statistik Austria, GeoSphere Austria",
+  "processing": "Dissolved federal-state polygons; simplified with topology preservation at 0.00001 degrees; stored as EPSG:4326 GeoJSON and bundled into the Tiles image.",
+  "retrieved": "2026-10-27"
+}

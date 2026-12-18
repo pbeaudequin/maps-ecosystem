@@ -1,0 +1,10 @@
+{
+  "name": "Spain national boundary",
+  "source_url": "https://api-features.ign.es/collections/administrativeunit/items?f=json&nationallevel=https%3A%2F%2Finspire.ec.europa.eu%2Fcodelist%2FAdministrativeHierarchyLevel%2F1stOrder&limit=5",
+  "feature_id": 1174531,
+  "retrieved": "2026-10-27",
+  "source_license": "CC BY 4.0 ign.es",
+  "processing": "Official national polygon (mainland, islands, Ceuta and Melilla), simplified at 0.00002 degrees with topology preservation and coordinates snapped to 0.0000001 degrees; EPSG:4326.",
+  "raw_response_sha256": "d2396ebec7b7be0ae9a359035c8013af87b67d1c6ae88200e86ecdf04360f613",
+  "output_sha256": "0dc4a53227d6a52bce35d3a051d4b2ba70ed3b13ac305e1168b4af134e784397"
+}

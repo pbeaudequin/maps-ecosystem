@@ -1,0 +1,52 @@
+name: Validate
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  maps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - working-directory: maps
+        run: PYTHONPATH=.:../tiles uv run --locked pytest -q tests --ignore=tests/test_bra_live.py
+      - working-directory: maps
+        run: node --test tests/*.test.cjs
+  snowpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - working-directory: snowpack
+        run: uv run --python 3.13 --with pytest pytest -q
+  aqx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - working-directory: aqx
+        run: PYTHONPATH=../tiles uv run --python 3.13 --with-requirements requirements.txt --with pytest pytest -q
+  solar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: solar
+        run: cargo test --locked
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build maps tiles solar horizon aqx
+      - name: Tiles native rendering tests
+        run: |
+          docker run --rm --entrypoint sh -u 0:0 -v "$PWD/tiles:/tests:ro" maps-ecosystem-tiles:dev \
+            -c 'pip install -q pytest pyproj && cd /tests && RADAR_RENDER_LIBRARY=/app/libradar_render.so PYTHONDONTWRITEBYTECODE=1 pytest -q -p no:cacheprovider'
+      - run: docker compose up -d --no-build
+      - run: python3 dev/smoke.py
+      - if: always()
+        run: docker compose down

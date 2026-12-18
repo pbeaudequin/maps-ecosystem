@@ -1,0 +1,26 @@
+{
+  "purpose": "Fill disagreement gaps between French and Italian/Swiss national contours",
+  "method": "Intersect 1 km metric buffers of clipped national polygons, then subtract both polygons",
+  "crs_for_buffers": "EPSG:32632",
+  "clip_bounds_lon_lat": {
+    "italy": [
+      6.3,
+      43.5,
+      8.0,
+      46.2
+    ],
+    "switzerland": [
+      5.7,
+      45.7,
+      7.8,
+      47.8
+    ]
+  },
+  "source_sha256": {
+    "france-metropolitan-regions.geojson": "208fe642822bf069f560aee790ec922910a3808636b1f50d2d7a037a45bfec95",
+    "france-alpine-regions-ign-latest.geojson": "438baaa1ed4e898a6605c3e1723230aff37aff537f25663a002f5fc7d35fb61c",
+    "italy-national-boundary.geojson": "1e61c3d9c5c039a1429e69408808b1f26dd78aa7ef73b15647af16e4144a783f",
+    "switzerland-national-boundary.geojson": "0db57fa5f2aaf241d590fd71e598e532257cb764814d578099c1b7f326a2ed86"
+  },
+  "output_sha256": "0e12b9437fbf30cbf2ada1893021f8ef6b2c4072931c79e40860e124cd7d8376"
+}

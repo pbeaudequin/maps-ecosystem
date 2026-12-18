@@ -1,0 +1,101 @@
+name: maps-ecosystem
+services:
+  prepare:
+    image: maps-ecosystem-tiles:dev
+    build: ./tiles
+    user: '0:0'
+    entrypoint: [python, /prepare.py]
+    volumes:
+      - maps-data:/dev-data/maps
+      - tiles-data:/dev-data/tiles
+      - solar-data:/dev-data/solar
+      - shared-secrets:/dev-data/secrets
+      - tile-cache:/dev-data/tiles/cache
+      - ./dev/prepare.py:/prepare.py:ro
+  tiles:
+    image: maps-ecosystem-tiles:dev
+    build: ./tiles
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+    environment:
+      TILES_FETCH_ENABLED: '${TILES_FETCH_ENABLED:-0}'
+      TILES_MIN_FREE_BYTES: '0'
+    volumes:
+      - tiles-data:/data
+      - tile-cache:/data/cache
+      - shared-secrets:/run/secrets:ro
+    ports: ['127.0.0.1:18082:8000']
+    networks:
+      default:
+        aliases: [b8n-tiles]
+  solar:
+    build: ./solar
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+    environment:
+      SOLAR_SUNSHINE_DATA: /data/sunshine
+    volumes:
+      - solar-data:/data
+      - shared-secrets:/run/secrets:ro
+    networks:
+      default:
+        aliases: [b8n-solar]
+  maps:
+    build:
+      context: .
+      dockerfile: maps/Dockerfile
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+    volumes:
+      - maps-data:/data
+      - tile-cache:/data/tile-cache:ro
+      - shared-secrets:/run/secrets:ro
+    ports: ['127.0.0.1:18080:8000']
+    networks:
+      default:
+        aliases: [b8n-maps]
+  horizon:
+    build:
+      context: .
+      dockerfile: peakfinder/Dockerfile
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+    volumes:
+      - shared-secrets:/run/secrets:ro
+    ports: ['127.0.0.1:18081:8000']
+  aqx:
+    profiles: [onboarding]
+    build:
+      context: .
+      dockerfile: aqx/Dockerfile
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+    environment:
+      AQX_ACCESS_DB: /data/aqx/access.sqlite
+    volumes:
+      - tiles-data:/data
+    ports: ['127.0.0.1:18084:8000']
+  router:
+    platform: linux/amd64
+    profiles: [routing]
+    build: ./brouter
+    command: ['java', '-Xmx512M', '-Xms64M', '-DmaxRunningTime=8', '-cp', '/brouter.jar', 'btools.server.RouteServer', '/data/segments4', '/profiles2', '/customprofiles', '17777', '2']
+    volumes:
+      - ./.dev/routing:/data:ro
+      - ./.dev/routing/lookups.dat:/profiles2/lookups.dat:ro
+    tmpfs: [/tmp, /customprofiles]
+    networks:
+      default:
+        aliases: [b8n-router]
+
+volumes:
+  maps-data:
+  tiles-data:
+  solar-data:
+  shared-secrets:
+  tile-cache:

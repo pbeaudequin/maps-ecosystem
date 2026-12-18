@@ -1,0 +1,33 @@
+.ski-outings-filters{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-bottom:.6rem}
+.ski-outing-sources{display:flex;flex-wrap:wrap;gap:.3rem .8rem}
+.ski-outing-sources span{display:inline-flex;align-items:center;gap:.3rem}
+.ski-outings-key{display:inline-block;width:.8rem;height:.8rem;border-radius:50%}
+.ski-outing-marker span{display:grid;place-items:center;box-sizing:border-box;width:100%;height:100%;
+  border:2px solid #fff;border-radius:14px;color:#fff;font-size:12px;font-weight:750;
+  box-shadow:0 1px 5px #18251f66;white-space:nowrap}
+.ski-outing-marker:focus-visible{outline:2px solid #18251f;outline-offset:2px}
+.ski-outing-popup p{margin:.5rem 0;color:#415348}
+.ski-outing-popup button{margin-top:.55rem;cursor:pointer}
+.ski-outing-selected{filter:drop-shadow(1px 0 #fff) drop-shadow(-1px 0 #fff) drop-shadow(0 1px #fff) drop-shadow(0 -1px #fff)}
+
+.ski-outing-marker span[data-snow-icon]{display:flex;align-items:center;justify-content:center;gap:4px;
+  width:calc(100% + 18px);margin-inline:-9px}
+.ski-outing-marker span[data-snow-icon]::after{content:attr(data-snow-icon);font-size:11px}
+.ski-outing-popup .ski-outing-cta{display:block;min-height:36px;padding:7px 12px;border:1px solid #185c51;
+  border-radius:8px;background:#185c51;color:white;font:inherit;font-weight:650}
+.ski-outing-popup .ski-outing-cta:hover{background:#10473f}
+.ski-outing-popup .ski-outing-cta:disabled{opacity:.65}
+.ski-range{margin:0 0 .45rem;border:1px solid #fff3;border-radius:8px;padding:.2rem .65rem .25rem;min-inline-size:0}
+.ski-range legend{padding:0 .25rem;color:inherit;font-weight:650;font-size:.86rem}
+.ski-range output{display:block;color:#e3d3f5;font-size:.82rem}
+.ski-range-track{position:relative;height:34px}
+.ski-range-track::before{content:'';position:absolute;inset:calc(50% - 2px) 10px auto;height:4px;
+  background:linear-gradient(to right,#ffffff42 0 var(--ski-range-low),#c9a3ff var(--ski-range-low) var(--ski-range-high),#ffffff42 var(--ski-range-high) 100%);
+  border-radius:4px}
+.ski-range input[type=range]{appearance:none;position:absolute;inset:0;width:100%;height:100%;
+  margin:0;padding:0;border:0;background:transparent;pointer-events:none}
+.ski-range input[type=range]::-webkit-slider-thumb{appearance:none;pointer-events:auto;
+  width:20px;height:20px;border:2px solid #f5ebff;border-radius:50%;background:#a46be2;cursor:grab}
+.ski-range input[type=range]::-moz-range-thumb{pointer-events:auto;
+  width:16px;height:16px;border:2px solid #f5ebff;border-radius:50%;background:#a46be2;cursor:grab}
+.ski-range input[type=range]:focus-visible{outline:2px solid #e8d6ff;outline-offset:1px;border-radius:5px}

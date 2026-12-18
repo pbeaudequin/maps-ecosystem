@@ -1,0 +1,11 @@
+{
+  "name": "Italy national boundary",
+  "source": "Istat administrative boundaries, 1 January 2026, non-generalized regions",
+  "source_url": "https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip",
+  "source_license": "CC BY 4.0",
+  "attribution": "Istat",
+  "retrieved": "2026-10-27",
+  "processing": "Dissolved 20 regional polygons in EPSG:32632, topology-preserving simplification at 2 metres, transformed to EPSG:4326 and snapped to 1e-7 degrees.",
+  "source_archive_sha256": "a9075f8d839dcb2b409099703da7bdd37cc214f8967fa7372b32305875ad046f",
+  "output_sha256": "1e61c3d9c5c039a1429e69408808b1f26dd78aa7ef73b15647af16e4144a783f"
+}

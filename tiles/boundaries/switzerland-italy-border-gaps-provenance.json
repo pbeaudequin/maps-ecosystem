@@ -1,0 +1,16 @@
+{
+  "purpose": "Assign narrow gaps between the Swiss and Italian national contours to the Italian source",
+  "method": "Intersect 500 m metric buffers of clipped national polygons, then subtract both polygons",
+  "crs_for_buffers": "EPSG:32632",
+  "clip_bounds_lon_lat": [
+    6.6,
+    45.8,
+    10.6,
+    47.2
+  ],
+  "source_sha256": {
+    "switzerland-national-boundary.geojson": "0db57fa5f2aaf241d590fd71e598e532257cb764814d578099c1b7f326a2ed86",
+    "italy-national-boundary.geojson": "1e61c3d9c5c039a1429e69408808b1f26dd78aa7ef73b15647af16e4144a783f"
+  },
+  "output_sha256": "002ed32d268d410c5cb388daa797ade2469c18430a75f6c2721328a3d024aaaf"
+}

@@ -1,0 +1,7 @@
+{
+  "source": "https://geo.api.gouv.fr/departements/83/communes?format=geojson&geometry=contour",
+  "description": "Official commune contours for département du Var (83), Geo API",
+  "retrieved_at": "2026-10-19",
+  "feature_count": 153,
+  "sha256": "edbe0075e481b21a3606fd742dbea0888022dd2ad1c19bf3cd4308af2d691529"
+}

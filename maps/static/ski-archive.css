@@ -1,0 +1,11 @@
+.ski-archive-legend{display:flex;flex-wrap:wrap;gap:.45rem .8rem;align-items:center;margin:.5rem 0;font-size:.82rem}
+.ski-archive-legend span{display:inline-flex;align-items:center;gap:.25rem}
+.ski-archive-legend i{width:.75rem;height:.75rem;border-radius:50%;background:#48bd8a}
+.ski-archive-legend .grade-2{background:#58b4d8}
+.ski-archive-legend .grade-3{background:#e0c64c}
+.ski-archive-legend .grade-4{background:#f09a48}
+.ski-archive-legend .grade-5{background:#e36e7c}
+.ski-archive-popup strong{display:block;margin-bottom:.3rem}
+.ski-archive-popup p{margin:.25rem 0 .45rem}
+.ski-archive-track{filter:drop-shadow(1px 0 #18251f) drop-shadow(-1px 0 #18251f)
+  drop-shadow(0 1px #18251f) drop-shadow(0 -1px #18251f)}

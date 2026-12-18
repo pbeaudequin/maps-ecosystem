@@ -1,0 +1,51 @@
+#annotations-canvas{position:fixed;inset:0;z-index:450;pointer-events:none}
+#annotations-canvas[hidden],#annotations-panel[hidden]{display:none}
+#annotations-canvas.is-editing{pointer-events:auto;z-index:1100}
+#annotations-canvas .excalidraw{--color-primary:#28734f;--color-primary-darker:#205e41;--color-primary-light:#dbefdf;background:transparent}
+#annotations-canvas:not(.is-editing) .excalidraw .layer-ui__wrapper{display:none}
+#annotations-canvas .excalidraw .App-menu_bottom,#annotations-canvas .excalidraw .help-icon,#annotations-canvas .excalidraw .sidebar-trigger,#annotations-canvas .excalidraw label[title*="Main"],#annotations-canvas .excalidraw label[title*="Hand"]{display:none}
+#annotations-canvas .excalidraw .App-toolbar__extra-tools-trigger{display:none}
+#annotations-panel{position:fixed;top:12px;right:12px;z-index:1200;max-width:min(620px,calc(100vw - 85px));padding:12px 14px;border-radius:12px;background:#f7faf6;box-shadow:0 2px 16px #18251f33;color:#18251f;font:14px/1.4 system-ui}
+#annotations-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#annotations-status{display:block;font-size:12px;max-width:480px}
+.annotations-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0}
+#annotations-panel button{width:auto;min-height:32px;margin:0;padding:5px 10px;border:1px solid #bccbbd;background:white;color:#18251f;border-radius:7px;cursor:pointer;font:inherit}
+#annotations-panel button:disabled{opacity:.5;cursor:wait}
+#annotations-panel label{display:flex;gap:5px;align-items:center;margin:0}
+#annotations-panel input[type=checkbox]{appearance:auto;width:auto}
+#annotations-link{display:flex;gap:6px;margin:7px 0}
+#annotations-link[hidden]{display:none}
+#annotations-link input{min-width:0;flex:1;font-size:12px}
+#annotations-panel small{font-size:11px}
+.annotations-editing #map-panels{pointer-events:none;opacity:.35}
+.annotation-share{margin:0;font:14px system-ui;color:#18251f}
+.annotation-share #map{position:fixed;inset:0}
+#annotation-share-heading{position:fixed;top:12px;left:55px;right:12px;z-index:900;padding:12px;background:#f7faf6ee;border-radius:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 12px #0002}
+#annotation-share-heading span{font-size:12px}
+#share-error{position:fixed;top:100px;left:20px;right:20px;z-index:1000;background:#fff;padding:20px}
+@media(max-width:600px){#annotations-panel{top:65px;left:8px;right:8px;max-width:none;padding:8px}#annotations-panel small{display:none}.annotations-actions{gap:4px}#annotations-panel button{font-size:12px}}
+/* Override the existing tools-aside layout only for this floating panel. */
+body #annotations-panel{left:auto;bottom:auto;width:auto;height:auto;max-height:calc(100vh - 24px);overflow:auto;transform:none;letter-spacing:normal}
+body #annotations-panel small{color:#526056;letter-spacing:normal;text-transform:none;line-height:1.4}
+#annotations-canvas .excalidraw .HintViewer{display:none}
+@media(max-width:600px){body #annotations-panel{left:8px;width:auto;max-height:185px}}
+#annotations-canvas:not(.is-editing) .excalidraw :is(.App-toolbar,.App-bottom-bar,.App-menu,.App-menu_top,.App-top-bar,.App-menu__left,.sidebar){display:none}
+
+#annotations-canvas.is-editing .excalidraw .FixedSideContainer_side_top{top:150px}
+@media(max-width:600px){#annotations-canvas.is-editing .excalidraw .FixedSideContainer_side_top{top:225px}}
+
+/* Maps uses geographic widths 2/4/8 instead of Excalidraw's 1/2/4. */
+#annotations-canvas fieldset:has([data-testid="strokeWidth-thin"]){display:none}
+.annotations-widths{color:#18251f;position:absolute;z-index:10;top:105px;left:16px;display:flex;align-items:center;gap:5px;background:#fff;padding:8px;border-radius:8px;font:12px system-ui;pointer-events:auto}
+.annotations-widths button{color:#18251f;border:1px solid #ddd;border-radius:4px;background:#fff;padding:4px;cursor:pointer}
+.annotations-widths button[aria-pressed=true]{background:#dbefdf;border-color:#28734f}
+#annotations-canvas:not(.is-editing) .annotations-widths{display:none}
+@media(max-width:600px){.annotations-widths{top:auto;bottom:100px}}
+.annotations-markers{color:#18251f;position:absolute;z-index:10;top:155px;left:16px;display:flex;align-items:center;gap:4px;max-width:min(520px,calc(100vw - 32px));overflow-x:auto;background:#fff;padding:7px;border-radius:8px;font:12px system-ui;pointer-events:auto;box-shadow:0 1px 5px #0002}
+.annotations-markers>span{padding:0 4px;white-space:nowrap}
+.annotations-markers button{flex:none;width:36px;height:36px;padding:2px;border:1px solid #ddd;border-radius:6px;background:#fff;font:24px/1 system-ui;cursor:pointer}
+.annotations-markers button[aria-pressed=true]{background:#dbefdf;border-color:#28734f;box-shadow:inset 0 0 0 1px #28734f}
+#annotations-canvas:not(.is-editing) .annotations-markers{display:none}
+@media(max-width:600px){.annotations-markers{top:auto;bottom:145px;left:8px;max-width:calc(100vw - 16px)}}
+
+.trace-annotation-image{pointer-events:none}

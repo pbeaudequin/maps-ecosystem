@@ -1,0 +1,8 @@
+*
+!Dockerfile
+
+!archive.py
+!italy.py
+!grid.py
+!history.py
+!watchdog.py

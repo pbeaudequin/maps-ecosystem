@@ -1,0 +1,9 @@
+.layer-control{display:flex;align-items:center;gap:8px;margin-top:12px}
+.layer-group .layer-control .row{flex:1;min-width:0;margin:0}
+.layer-settings{min-width:36px;min-height:36px;border:1px solid var(--line);border-radius:8px;color:var(--muted)}
+.layer-settings[aria-expanded=true]{background:#ffffff1a;color:inherit}
+.layer-settings-panel[hidden]{display:none}
+.layer-settings-panel .athm-legend{margin-top:8px}
+.winter-track{filter:drop-shadow(1px 0 #18251f) drop-shadow(-1px 0 #18251f)
+  drop-shadow(0 1px #18251f) drop-shadow(0 -1px #18251f)}
+.layer-settings:disabled{opacity:.45;cursor:default}

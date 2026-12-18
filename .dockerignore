@@ -1,0 +1,10 @@
+.git
+.dev
+.runtime
+**/.venv
+**/__pycache__
+**/node_modules
+**/target
+**/*.age
+**/*.key
+**/*.secret

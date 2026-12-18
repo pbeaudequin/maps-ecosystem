@@ -1,0 +1,30 @@
+name: Publish container images
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - { name: maps, context: '.', dockerfile: 'maps/Dockerfile' }
+          - { name: tiles, context: 'tiles', dockerfile: 'tiles/Dockerfile' }
+          - { name: solar, context: 'solar', dockerfile: 'solar/Dockerfile' }
+          - { name: horizon, context: '.', dockerfile: 'peakfinder/Dockerfile' }
+          - { name: aqx, context: '.', dockerfile: 'aqx/Dockerfile' }
+          - { name: brouter, context: 'brouter', dockerfile: 'brouter/Dockerfile' }
+          - { name: snowpack, context: 'snowpack', dockerfile: 'snowpack/Dockerfile' }
+          - { name: render-monitor, context: 'maps/render-monitor', dockerfile: 'maps/render-monitor/Dockerfile' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and publish immutable revision
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          image="ghcr.io/${GITHUB_REPOSITORY,,}/${{ matrix.name }}:$GITHUB_SHA"
+          docker build --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$GITHUB_SHA" -f '${{ matrix.dockerfile }}' -t "$image" '${{ matrix.context }}'
+          docker push "$image"

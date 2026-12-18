@@ -1,0 +1,26 @@
+[project]
+name = "b8n-maps"
+version = "0.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "blinker==1.9.0",
+    "click==8.5.0",
+    "flask==3.1.3",
+    "gunicorn==23.0.0",
+    "itsdangerous==2.2.0",
+    "jinja2==3.1.6",
+    "markupsafe==3.0.4",
+    "packaging==26.3",
+    "qrcode==8.2",
+    "werkzeug==3.1.9",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pillow>=11,<13",
+    "playwright>=1.55,<2",
+    "pytest>=9,<10",
+]

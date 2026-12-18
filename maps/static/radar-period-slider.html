@@ -1,0 +1,21 @@
+<div class="radar-period-slider">
+  <label for="radar-period-slider">Période</label>
+  <output id="radar-period-value" for="radar-period-slider">1j</output>
+  <input id="radar-period-slider" type="range" min="0" max="12" step="1" value="4" list="radar-period-steps" disabled>
+  <div id="radar-period-scale" aria-hidden="true"></div>
+  <datalist id="radar-period-steps">
+    <option value="0" data-seconds="3600" label="1h"></option>
+    <option value="1" data-seconds="10800" label="3h"></option>
+    <option value="2" data-seconds="21600" label="6h"></option>
+    <option value="3" data-seconds="43200" label="12h"></option>
+    <option value="4" data-seconds="86400" label="1j"></option>
+    <option value="5" data-seconds="259200" label="3j"></option>
+    <option value="6" data-seconds="604800" label="7j"></option>
+    <option value="7" data-seconds="1209600" label="14j"></option>
+    <option value="8" data-seconds="2592000" label="1mo"></option>
+    <option value="9" data-seconds="7776000" label="3mo"></option>
+    <option value="10" data-seconds="15552000" label="6mo"></option>
+    <option value="11" data-seconds="23328000" label="9mo"></option>
+    <option value="12" data-seconds="31536000" label="12mo"></option>
+  </datalist>
+</div>

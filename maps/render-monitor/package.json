@@ -1,0 +1,12 @@
+{
+  "name": "b8n-maps-render-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node monitor.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.0"
+  }
+}

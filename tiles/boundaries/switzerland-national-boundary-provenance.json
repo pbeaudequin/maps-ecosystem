@@ -1,0 +1,9 @@
+{
+  "source": "https://api3.geo.admin.ch/rest/services/ech/MapServer/identify",
+  "layer": "ch.swisstopo.swissboundaries3d-land-flaeche.fill",
+  "feature": "CH",
+  "retrieved": "2026-10-27",
+  "output_crs": "EPSG:4326",
+  "purpose": "Clip WMTS basemap pixels to the Swiss national territory.",
+  "attribution": "© swisstopo"
+}

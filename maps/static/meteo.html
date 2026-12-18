@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Météo · Maps</title>
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/style.css?v=compare-1">
+<link rel="stylesheet" href="/assets/meteo.css?v=compare-1">
+<script defer src="/assets/radar-point-history.js?v=slider-labels-1"></script>
+<script defer src="/assets/meteo.js?v=location-link-1"></script>
+<script defer src="/assets/place-search.js?v=meteo-2"></script>
+<script defer src="/assets/bra.js?v=aineva-1"></script>
+</head>
+<body class="weather-page">
+<main>
+<a id="map-return" href="/">← Carte</a>
+<h1>Météo</h1>
+<!-- place-search -->
+<div class="weather-presets" aria-label="Lieux favoris">
+<button type="button" data-place="chamonix" aria-pressed="true">Chamonix</button>
+<button type="button" data-place="isola" aria-pressed="false">Isola 2000</button>
+<button id="weather-add" type="button" aria-pressed="false">Ajouter un lieu</button>
+</div>
+<p id="weather-compare-status" role="status" hidden></p>
+<div class="weather-periods"><!-- radar-period-slider --></div>
+<div id="weather-charts"></div>
+<template id="weather-chart-template">
+<section class="weather-chart">
+<div class="weather-chart-heading"><h2 data-weather-title></h2><button type="button" data-weather-remove hidden>Retirer</button></div>
+<p data-weather-summary aria-live="polite">Chargement…</p>
+<p data-weather-retention hidden>Hors PACA, le radar national conserve 7 jours d’historique. La période sélectionnée dépasse cette limite.</p>
+<canvas data-weather-plot tabindex="0" aria-label="Graphique des précipitations. Utilisez les flèches pour parcourir les intervalles."></canvas>
+<p data-weather-detail aria-live="polite"></p>
+<p data-weather-rain-days></p>
+<p>Radar Météo-France · Prévisions AROME-PI<span data-weather-snow-note hidden> · Neige en équivalent eau (1 mm d’eau ≈ 10 mm de neige)</span></p>
+</section>
+</template>
+<div id="weather-bra"></div>
+</main>
+</body>
+</html>

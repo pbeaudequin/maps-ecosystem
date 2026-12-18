@@ -1,0 +1,10 @@
+{
+  "name": "France metropolitan maritime buffer",
+  "buffer_meters": 3000,
+  "construction": "Buffer the IGN Admin Express COG 2018 metropolitan region union by 3000 m in Lambert-93; subtract France and neighboring country land polygons; simplify by 10 m while preserving topology.",
+  "french_boundary": "boundaries/france-metropolitan-regions.geojson",
+  "neighbor_land_source": "Natural Earth 1:10m Admin 0 countries",
+  "neighbor_land_url": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_0_countries.geojson",
+  "neighbor_land_license": "Public domain",
+  "generated": "2026-10-26"
+}

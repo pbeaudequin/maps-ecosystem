@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e9eee7">
+  <title>Horizon · b8n</title>
+  <link rel="stylesheet" href="/assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="/assets/solar-timeline.css?v=1">
+  <link rel="stylesheet" href="/assets/horizon.css?v=coast-1">
+  <script defer src="/assets/vendor/leaflet.js"></script>
+  <script defer src="/assets/solar-timeline.js?v=1"></script>
+  <script defer src="/assets/place-search.js?v=1"></script>
+  <script defer src="/assets/horizon.js?v=shoreline-1"></script>
+</head>
+<body>
+  <main class="scene" aria-label="Panorama">
+    <canvas id="panorama" tabindex="0" aria-label="Panorama du relief. Utilisez les flèches gauche et droite pour tourner, haut et bas pour régler l’altitude, plus et moins pour zoomer."></canvas>
+    <div id="summits" aria-label="Points visibles dans le panorama"></div>
+    <div id="departure-marker" hidden>
+      <strong>Point de départ</strong>
+      <small id="departure-distance"></small>
+    </div>
+  </main>
+
+  <header class="topbar">
+    <div class="topbar-nav">
+      <a id="maps-link" href="http://localhost:18080/">← Maps</a>
+      <button id="search-toggle" aria-label="Rechercher un lieu" aria-keyshortcuts="/" aria-haspopup="dialog" title="Rechercher un lieu (/)">⌕</button>
+    </div>
+    <output id="heading" aria-label="Cap"></output>
+    <button id="point-toggle" aria-controls="point" aria-expanded="false">Point de vue</button>
+  </header>
+
+  <dialog id="place-search" class="panel" aria-labelledby="place-search-title">
+    <div class="search-header">
+      <strong id="place-search-title">Rechercher un lieu</strong>
+      <button id="search-close" aria-label="Fermer la recherche">×</button>
+    </div>
+    <input id="place-query" type="search" maxlength="120" placeholder="Ville, sommet ou refuge"
+           aria-label="Lieu" role="combobox" aria-controls="place-results"
+           aria-autocomplete="list" aria-expanded="false" autocomplete="off">
+    <ul id="place-results" role="listbox" aria-label="Lieux proposés" hidden></ul>
+    <p id="place-status" role="status"></p>
+  </dialog>
+
+  <section id="point" class="panel panel-right" hidden aria-label="Choisir le point de vue">
+    <div id="map" aria-label="Carte du point de vue"></div>
+    <form id="coordinates">
+      <label>Latitude <input id="lat" type="number" step="any" min="-85" max="85" required value="45.9237"></label>
+      <label>Longitude <input id="lon" type="number" step="any" min="-180" max="180" required value="6.8694"></label>
+      <label>Rayon <select id="radius"><option>20</option><option selected>40</option><option>80</option></select> km</label>
+      <button>Afficher</button>
+    </form>
+  </section>
+
+  <section id="summit-detail" class="panel panel-left" aria-label="Point sélectionné" hidden>
+    <strong id="summit-name"></strong>
+    <button id="summit-close" aria-label="Fermer">×</button>
+    <p id="summit-position"></p>
+    <button id="summit-visit" type="button" disabled>Panorama depuis ce lieu</button>
+    <p id="summit-info-status" role="status" hidden></p>
+    <p id="summit-description" hidden></p>
+    <a id="summit-source" target="_blank" rel="noopener noreferrer" hidden>Wikipédia · CC BY-SA</a>
+    <figure id="summit-photo" hidden>
+      <img id="summit-image" alt="" referrerpolicy="no-referrer">
+      <figcaption><a id="summit-photo-credit" target="_blank" rel="noopener noreferrer"></a></figcaption>
+    </figure>
+  </section>
+
+  <p id="status" role="status" hidden></p>
+
+  <aside class="view-controls" aria-label="Commandes du panorama">
+    <div class="zoom" aria-label="Orientation et zoom">
+      <button id="north" title="Orienter au nord" aria-label="Orienter au nord">N</button>
+      <button id="zoom-in" aria-label="Zoom avant">+</button>
+      <button id="zoom-out" aria-label="Zoom arrière">−</button>
+    </div>
+    <div class="height-slider">
+      <input id="camera-height" type="range" min="0" max="10000" step="1" value="2"
+             aria-label="Hauteur du point de vue au-dessus du sol">
+      <output for="camera-height" id="camera-offset">+2 m</output>
+    </div>
+  </aside>
+
+  <div class="bottom">
+    <div class="controls">
+      <button id="height-toggle" aria-controls="height-panel" aria-expanded="false">Altitude <output id="view-elevation"></output></button>
+      <button id="poi-toggle" aria-controls="poi-panel" aria-expanded="false">POI</button>
+      <button id="solar-toggle" aria-controls="solar-panel" aria-expanded="false">Soleil</button>
+    </div>
+    <section id="height-panel" class="panel" aria-label="Altitude du point de vue" hidden>
+      <form id="height-form">
+        <label for="height">Hauteur au-dessus du sol (m)</label>
+        <div class="height-row">
+          <button type="button" id="lower" aria-label="Descendre de 100 mètres">−</button>
+          <input id="height" type="number" inputmode="numeric" min="0" max="10000" step="1" value="2" required>
+          <button type="button" id="raise" aria-label="Monter de 100 mètres">+</button>
+          <button type="submit">Appliquer</button>
+        </div>
+        <div class="height-row">
+          <output id="ground"></output>
+          <button type="button" id="reset-height">Réinitialiser</button>
+        </div>
+      </form>
+    </section>
+    <fieldset id="poi-panel" class="panel" hidden>
+      <legend>POI du panorama</legend>
+      <label><input type="checkbox" value="summit" checked> 🏔️ Sommets</label>
+      <label><input type="checkbox" value="hut" checked> 🛖 Refuges</label>
+      <label><input type="checkbox" value="pass" checked> ⛰️ Cols</label>
+      <label><input type="checkbox" value="lake" checked> 💧 Lacs</label>
+      <label><input type="checkbox" value="viewpoint" checked> 🔭 Belvédères</label>
+      <label><input type="checkbox" value="city"> 🏘️ Villes</label>
+    </fieldset>
+    <section id="solar-panel" hidden aria-label="Réglages du soleil">
+      <div class="solar-display">
+        <label><input id="show-sun" type="checkbox" checked> Soleil et trajectoire</label>
+        <label><input id="show-shadows" type="checkbox" checked> Ombres du relief</label>
+      </div>
+      <section id="solar-control" class="solar-timeline" aria-label="Soleil"></section>
+    </section>
+    <footer><span id="catalog"></span><a id="geonames-credit" href="https://www.geonames.org/export" hidden>© GeoNames · CC BY 4.0</a><a id="osm-credit" href="https://www.openstreetmap.org/copyright" hidden>Sommets © OpenStreetMap</a><a href="https://registry.opendata.aws/terrain-tiles/">Relief Mapzen</a><a id="ocean-credit" href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/" hidden>Mer Natural Earth</a></footer>
+  </div>
+</body>
+</html>

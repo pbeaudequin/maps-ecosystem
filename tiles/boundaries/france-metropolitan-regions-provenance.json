@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/gregoiredavid/france-geojson",
+  "source_path": "regions/*/region-*.geojson",
+  "upstream_data": "IGN Admin Express COG 2018, simplified GeoJSON",
+  "license": "Licence Ouverte 2.0 (Etalab)",
+  "retrieved": "2026-10-20",
+  "scope": "13 metropolitan regions, including Corsica; excludes overseas territories",
+  "purpose": "Country mask for French IGN tile selection and Sorbetto clipping"
+}
